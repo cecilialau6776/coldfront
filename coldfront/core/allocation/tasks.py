@@ -52,6 +52,8 @@ def update_statuses():
 
     logger.info("Allocations set to expired: {}".format(allocations_to_expire.count()))
 
+    return allocations_to_expire.values_list("pk", flat=True)
+
 
 def send_eula_reminders():
     for allocation in Allocation.objects.all():

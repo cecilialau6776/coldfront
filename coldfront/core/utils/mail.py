@@ -50,8 +50,8 @@ def send_email(subject, body, sender, receiver_list, cc=None):
     try:
         email = EmailMessage(subject, body, sender, receiver_list, cc=cc)
         email.send(fail_silently=False)
-    except SMTPException:
-        logger.error("Failed to send email from %s to %s with subject %s", sender, ",".join(receiver_list), subject)
+    except SMTPException as e:
+        logger.exception(f"Failed to send email from {sender} to {receiver_list} with subject '{subject}':")
 
 
 def send_email_template(subject, template_name, template_context, receiver_list, sender=EMAIL_SENDER, cc=None):
